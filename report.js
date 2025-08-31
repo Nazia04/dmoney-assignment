@@ -1,0 +1,16 @@
+const newman = require('newman');
+require('dotenv').config();
+newman.run({
+   collection: `https://api.postman.com/collections/47860930-8d66053b-a499-42cd-88af-e2cd6b93f2d7?access_key=${process.env.PMAT_KEY}`,
+
+    reporters: 'htmlextra',
+    iterationCount: 1,
+    reporter: {
+        htmlextra: {
+            export: './Reports/report.html',
+        }
+    }
+}, function (err) {
+    if (err) { throw err; }
+    console.log('collection run complete!');
+});
